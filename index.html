@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Royal Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            /* Aapki image jaisa Vintage Dark Red Background */
+            background: radial-gradient(circle, #800000 0%, #4d0000 70%, #260000 100%);
+            background-image: url('https://www.transparenttextures.com/patterns/black-paper.png'), 
+                              radial-gradient(circle, #a30000 0%, #4d0000 80%);
+            overflow: hidden; color: #fff; text-align: center;
+        }
+
+        /* Glassmorphism Card with Royal Border */
+        .container {
+            width: 85%; max-width: 450px; padding: 35px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffd700; /* Golden Border */
+            border-radius: 25px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            display: none; position: relative; z-index: 10;
+        }
+
+        .active { display: block; animation: fadeIn 1s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Typography */
+        h1 { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: #ffd700; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .type-text { font-size: 1.1rem; color: #f1f1f1; min-height: 1.5em; line-height: 1.6; }
+
+        /* Golden Buttons */
+        .btn {
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #4d0000; border: none; padding: 15px 35px;
+            border-radius: 50px; font-size: 1rem; font-weight: bold;
+            text-transform: uppercase; cursor: pointer; margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* Progress Section */
+        .bar-bg { width: 100%; height: 15px; background: rgba(255,255,255,0.1); border-radius: 20px; margin-top: 20px; }
+        .bar-fill { width: 0%; height: 100%; background: #ffd700; border-radius: 20px; transition: width 0.1s; box-shadow: 0 0 10px #ffd700; }
+        .percent-text { font-family: 'Cinzel', serif; font-size: 2rem; color: #ffd700; margin-top: 15px; }
+
+        /* Heart Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .heart-card {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 20px 10px; border-radius: 15px; color: #ffd700;
+            font-weight: 500; cursor: pointer; transition: 0.4s;
+        }
+        .heart-card.opened { background: #ffd700; color: #4d0000; font-weight: bold; transform: scale(1.05); }
+
+        /* Final Note Box */
+        .note-box { 
+            background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px;
+            border-left: 4px solid #ffd700; text-align: left; font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container active">
+        <div style="font-size: 60px;">🧸</div>
+        <h1 id="t1"></h1>
+        <p class="type-text" id="t2"></p>
+        <button class="btn" onclick="next(2)">open me</button>
+    </div>
+
+    <div id="page2" class="container">
+        <h2 id="t3" style="color:#ffd700"></h2>
+        <div class="bar-bg"><div id="myBar" class="bar-fill"></div></div>
+        <div id="percent" class="percent-text">0%</div>
+        <p class="type-text" id="t4"></p>
+        <button id="btn-p2" class="btn" style="display:none" onclick="next(3)">Continue ✨</button>
+    </div>
+
+    <div id="page3" class="container">
+        <h1 id="t5"></h1>
+        <p class="type-text" id="t6"></p>
+        <div class="grid">
+            <div class="heart-card" onclick="reveal(this, 'You are kind')">🤍</div>
+            <div class="heart-card" onclick="reveal(this, 'You have the sweetest vibe')">🤍</div>
+            <div class="heart-card" onclick="reveal(this, 'You make things feel lighter')">🤍</div>
+            <div class="heart-card" onclick="reveal(this, 'You are charming')">🤍</div>
+        </div>
+        <button id="btn-p3" class="btn" style="display:none" onclick="next(4)">see more →</button>
+    </div>
+
+    <div id="page4" class="container">
+        <h1 id="t7"></h1>
+        <div style="font-size: 80px; cursor: pointer; margin: 20px 0;" onclick="next(5)">🎁</div>
+        <p class="type-text" id="t8"></p>
+    </div>
+
+    <div id="page5" class="container">
+        <div class="note-box"><p id="final-note"></p></div>
+        <button id="btn-p5" class="btn" style="display:none" onclick="next(6)">one more thing</button>
+    </div>
+
+    <div id="page6" class="container">
+        <div style="font-size: 60px;">😊</div>
+        <h1 id="t9"></h1>
+        <p class="type-text">Stay happy and keep smiling always...</p>
+    </div>
+
+    <script>
+        // Typing Speed Slowed Down (70-100ms)
+        function type(id, text, speed, callback) {
+            let i = 0; const el = document.getElementById(id); el.innerHTML = "";
+            function run() {
+                if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(run, speed); }
+                else if (callback) callback();
+            }
+            run();
+        }
+
+        // Initialize Page 1
+        window.onload = () => {
+            type("t1", "Hi, sir... happy new year", 100, () => {
+                type("t2", "Let me check your happiness level now", 80);
+            });
+        };
+
+        function next(num) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            
+            if(num==2) type("t3", "Measuring happiness...", 80, startLoad);
+            if(num==3) type("t5", "Just for you", 100, () => type("t6", "Tap hearts to reveal", 70));
+            if(num==4) type("t7", "A little note for you", 100, () => type("t8", "Tap to open", 70));
+            if(num==5) {
+                const msg = "On the first day of this new year, I just wanted to tell you something.. You are the kindest soul I have ever met. There is a softness in the way you talk and something genuine about you that just feels good to be around. And so you deserve all the happiness of this world. You have a beautiful smile so don't hide it from the world...";
+                type("final-note", msg, 60, () => document.getElementById("btn-p5").style.display="inline-block");
+            }
+            if(num==6) type("t9", "Dear favourite teacher, you are the best!", 100);
+        }
+
+        function startLoad() {
+            let bar = document.getElementById("myBar"), pct = document.getElementById("percent"), w = 0;
+            let iv = setInterval(() => {
+                if (w >= 70) {
+                    clearInterval(iv);
+                    type("t4", "Hmm.. let me make it to 100", 80, () => {
+                        setTimeout(() => { w=100; bar.style.width="100%"; pct.innerHTML="100%"; document.getElementById("btn-p2").style.display="inline-block"; }, 1000);
+                    });
+                } else { w++; bar.style.width=w+"%"; pct.innerHTML=w+"%"; }
+            }, 60);
+        }
+
+        let count = 0;
+        function reveal(el, txt) {
+            if(!el.classList.contains('opened')) { el.classList.add('opened'); el.innerHTML = txt; count++; }
+            if(count >= 1) document.getElementById("btn-p3").style.display="inline-block";
+        }
+    </script>
+</body>
+</html>
